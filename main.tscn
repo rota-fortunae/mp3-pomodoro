@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://cr2nnkassuup8" path="res://assets/work_time.png" id="11_dg77c"]
 [ext_resource type="Script" uid="uid://ormykse11xyo" path="res://drag_screen.gd" id="12_dg77c"]
 [ext_resource type="PackedScene" uid="uid://drd63wn3vxmp0" path="res://settings_menu.tscn" id="18_074og"]
+[ext_resource type="AudioStream" uid="uid://bg1ejlmvaofm1" path="res://assets/button_click.mp3" id="20_getpj"]
+[ext_resource type="Script" uid="uid://b01wybfo4kbf6" path="res://click_noise.gd" id="21_ryguw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ycdy4"]
 shader = ExtResource("1_w48qg")
@@ -204,9 +206,9 @@ script = ExtResource("9_2cqfq")
 z_index = 1
 layout_mode = 0
 offset_left = -139.0
-offset_top = 36.0
+offset_top = 23.0
 offset_right = 1.0
-offset_bottom = 151.0
+offset_bottom = 138.0
 
 [node name="TimerLabel" type="Label" parent="." unique_id=1104957864]
 z_index = 1
@@ -223,8 +225,8 @@ text = "30:00"
 
 [node name="Timer" type="Timer" parent="." unique_id=1686455308]
 script = ExtResource("9_pom")
-work_minutes = 1
-break_minutes = 1
+work_minutes = 25
+break_minutes = 5
 debug = false
 
 [node name="BreakIndicator" type="AnimatedSprite2D" parent="." unique_id=1957707449]
@@ -251,5 +253,11 @@ texture_hover = ExtResource("4_lquwl")
 texture_focused = ExtResource("4_lquwl")
 texture_click_mask = ExtResource("5_lquwl")
 
+[node name="ClickNoise" type="AudioStreamPlayer" parent="." unique_id=1068014811]
+stream = ExtResource("20_getpj")
+script = ExtResource("21_ryguw")
+
 [connection signal="pressed" from="Cap/settingsButton" to="Cap/settingsButton" method="_on_pressed"]
+[connection signal="pressed" from="Cap/settingsButton" to="ClickNoise" method="_on_settings_button_pressed"]
 [connection signal="pressed" from="TimerButton" to="Timer" method="_on_timer_button_pressed"]
+[connection signal="pressed" from="TimerButton" to="ClickNoise" method="_on_timer_button_pressed"]
