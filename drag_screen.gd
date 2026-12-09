@@ -21,3 +21,7 @@ func _input(event):
 		var new_window_pos = mouse_pos - click_offset
 		
 		DisplayServer.window_set_position(new_window_pos) 
+
+
+func _on_settings_menu_timer_setting_changed() -> void:
+	pass # Replace with function body.

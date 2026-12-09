@@ -280,5 +280,6 @@ script = ExtResource("24_1u8w0")
 [connection signal="pressed" from="Cap/settingsButton" to="Cap/settingsButton" method="_on_pressed"]
 [connection signal="pressed" from="Cap/settingsButton" to="ClickNoise" method="_on_settings_button_pressed"]
 [connection signal="settings_exited" from="Cap/settingsButton/SettingsMenu" to="Cap/settingsButton" method="_on_settings_menu_settings_exited"]
+[connection signal="timer_setting_changed" from="Cap/settingsButton/SettingsMenu" to="Timer" method="_on_settings_menu_timer_setting_changed"]
 [connection signal="pressed" from="TimerButton" to="Timer" method="_on_timer_button_pressed"]
 [connection signal="pressed" from="TimerButton" to="ClickNoise" method="_on_timer_button_pressed"]

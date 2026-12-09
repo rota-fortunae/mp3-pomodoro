@@ -154,19 +154,23 @@ func _on_file_dialog_file_selected(path: String) -> void:
 	customCharm.visible=true
 	
 
+signal timer_setting_changed
 
 func _on_fiftyten_pressed() -> void:
 	$"../../../Timer".work_minutes=50
 	$"../../../Timer".break_minutes=10
+	timer_setting_changed.emit()
 	
 
 func _on_twentyfivefive_pressed() -> void:
 	$"../../../Timer".work_minutes=25
 	$"../../../Timer".break_minutes=5
+	timer_setting_changed.emit()
 
 func _on_thirdsrule_pressed() -> void:
 	$"../../../Timer".work_minutes=52
 	$"../../../Timer".break_minutes=17
+	timer_setting_changed.emit()
 
 
 func _on_audio_slider_drag_ended(value_changed: bool) -> void:
@@ -185,7 +189,6 @@ func _on_resize_plus_button_pressed() -> void:
 	get_window().size = get_window().size * 1.1
 	
 	
-
 
 func _on_resize_minus_button_pressed() -> void:
 	get_window().size = get_window().size * 0.9

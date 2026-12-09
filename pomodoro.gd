@@ -68,3 +68,11 @@ func _update_pomodoro_labels() -> void:
 		
 	_remaining_time = float((work_minutes if _is_work else break_minutes) * 60)
 	_update_clock()
+	
+
+func _on_settings_menu_timer_setting_changed() -> void:
+	
+	if not _is_running:
+		_remaining_time = float(work_minutes * 60)
+		_update_clock()
+		_update_pomodoro_labels()
