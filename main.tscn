@@ -205,6 +205,7 @@ texture_click_mask = ExtResource("6_ycdy4")
 script = ExtResource("9_2cqfq")
 
 [node name="SettingsMenu" parent="Cap/settingsButton" unique_id=534571828 instance=ExtResource("18_074og")]
+visible = false
 z_index = 1
 layout_mode = 0
 offset_left = -139.0
@@ -253,7 +254,7 @@ keep_pressed_outside = true
 button_group = SubResource("ButtonGroup_ip871")
 texture_normal = ExtResource("3_1bvp3")
 texture_pressed = ExtResource("4_lquwl")
-texture_hover = ExtResource("4_lquwl")
+texture_hover = ExtResource("3_1bvp3")
 texture_focused = ExtResource("4_lquwl")
 texture_click_mask = ExtResource("5_lquwl")
 

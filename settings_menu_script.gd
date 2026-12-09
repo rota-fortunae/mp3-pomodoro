@@ -174,3 +174,13 @@ func _on_always_on_top_toggled(toggled_on: bool) -> void:
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
 	else: 
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, false)
+
+
+func _on_resize_plus_button_pressed() -> void:
+	#get_tree().root.content_scale_factor = get_tree().root.content_scale_factor * 1.1
+	get_window().size = get_window().size * 1.1
+	
+
+
+func _on_resize_minus_button_pressed() -> void:
+	get_window().size = get_window().size * 0.9
