@@ -165,3 +165,10 @@ func _on_thirdsrule_pressed() -> void:
 
 func _on_audio_slider_drag_ended(value_changed: bool) -> void:
 	Globals.change_audio($audioSlider.value)
+
+
+func _on_always_on_top_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
+	else: 
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, false)

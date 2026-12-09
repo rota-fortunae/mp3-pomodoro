@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bwtdmxpq3eqbk" path="res://assets/main_body.png" id="1_ig7tw"]
 [ext_resource type="Shader" uid="uid://r5kh3gkgy0gg" path="res://main.gdshader" id="1_w48qg"]
 [ext_resource type="Texture2D" uid="uid://dal34mo56d841" path="res://assets/cap.png" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://byhekqbjisqaa" path="res://main.gd" id="2_ryguw"]
 [ext_resource type="Texture2D" uid="uid://dvbcar24urv2l" path="res://assets/button_unpressed.png" id="3_1bvp3"]
 [ext_resource type="Material" uid="uid://dbixbu3rcism1" path="res://universal.tres" id="3_vivmo"]
 [ext_resource type="Texture2D" uid="uid://7mw4quokacc" path="res://assets/button_pressed.png" id="4_lquwl"]
@@ -121,6 +122,7 @@ animations = [{
 
 [node name="main" type="Node2D" unique_id=650135755]
 material = SubResource("ShaderMaterial_ycdy4")
+script = ExtResource("2_ryguw")
 
 [node name="Control" type="Control" parent="." unique_id=1547425364]
 layout_mode = 3
@@ -196,6 +198,7 @@ position = Vector2(43, 16)
 shape = SubResource("RectangleShape2D_j343n")
 
 [node name="settingsButton" type="TextureButton" parent="Cap" unique_id=1418566529]
+visible = false
 offset_left = 147.0
 offset_right = 210.0
 offset_bottom = 65.0
@@ -258,6 +261,10 @@ texture_click_mask = ExtResource("5_lquwl")
 [node name="ClickNoise" type="AudioStreamPlayer" parent="." unique_id=1068014811]
 stream = ExtResource("20_getpj")
 script = ExtResource("21_ryguw")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1343186817]
+polygon = PackedVector2Array(7, 9, 25, -1, 182, 0, 197, 10, 204, 29, 211, 29, 211, 36, 204, 36, 197, 56, 176.42508, 65.56229, 20, 66, 8, 56, 1, 48, 0, 33, 0, 20)
+uv = PackedVector2Array(1, 32, 1, 15, 19, 1, 189, 1, 203, 19, 203, 47, 187, 64, 187, 64, 13, 64, 0, 45, 1, 31, 1, 31, 1, 31)
 
 [connection signal="pressed" from="Cap/settingsButton" to="Cap/settingsButton" method="_on_pressed"]
 [connection signal="pressed" from="Cap/settingsButton" to="ClickNoise" method="_on_settings_button_pressed"]

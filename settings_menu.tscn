@@ -527,6 +527,7 @@ filters = PackedStringArray("*.png", "*.jpg", "*.jpeg")
 [connection signal="pressed" from="yellow" to="ClickNoise" method="_on_yellow_pressed"]
 [connection signal="pressed" from="blue" to="." method="_on_blue_pressed"]
 [connection signal="pressed" from="blue" to="ClickNoise" method="_on_blue_pressed"]
+[connection signal="toggled" from="always_on_top" to="." method="_on_always_on_top_toggled"]
 [connection signal="drag_ended" from="audioSlider" to="." method="_on_audio_slider_drag_ended"]
 [connection signal="drag_started" from="audioSlider" to="ClickNoise" method="_on_audio_slider_drag_started"]
 [connection signal="pressed" from="customTheme/buttonOne" to="customTheme" method="_on_button_one_pressed"]
