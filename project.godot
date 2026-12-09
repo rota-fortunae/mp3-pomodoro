@@ -16,6 +16,10 @@ config/disable_project_settings_override=true
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://dvbcar24urv2l"
 
+[autoload]
+
+Globals="*uid://cf7axmrrqee4v"
+
 [display]
 
 window/size/viewport_width=384

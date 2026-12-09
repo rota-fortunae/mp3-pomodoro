@@ -4,7 +4,7 @@ var dragging := false
 var click_offset := Vector2i.ZERO
 
 func _input(event):
-	if event is InputEventMouseButton:
+	if event is InputEventMouseButton and not $"../Cap/settingsButton/SettingsMenu".visible:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				dragging = true
@@ -16,7 +16,7 @@ func _input(event):
 			else:
 				dragging = false
 
-	elif event is InputEventMouseMotion and dragging:
+	elif event is InputEventMouseMotion and dragging and not $"../Cap/settingsButton/SettingsMenu".visible:
 		var mouse_pos = DisplayServer.mouse_get_position()
 		var new_window_pos = mouse_pos - click_offset
 		

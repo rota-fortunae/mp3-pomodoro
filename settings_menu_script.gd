@@ -161,3 +161,7 @@ func _on_twentyfivefive_pressed() -> void:
 func _on_thirdsrule_pressed() -> void:
 	$"../../../Timer".work_minutes=52
 	$"../../../Timer".break_minutes=17
+
+
+func _on_audio_slider_drag_ended(value_changed: bool) -> void:
+	Globals.change_audio($audioSlider.value)

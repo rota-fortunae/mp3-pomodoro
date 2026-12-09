@@ -460,7 +460,7 @@ theme_override_styles/hover = ExtResource("17_i8lcu")
 [node name="colorPicker" type="Sprite2D" parent="customTheme" unique_id=335650331]
 visible = false
 material = SubResource("ShaderMaterial_i8lcu")
-position = Vector2(113, 40)
+position = Vector2(113, 53)
 texture = ExtResource("17_0tp7r")
 
 [node name="picker" type="ColorPicker" parent="customTheme/colorPicker" unique_id=1413895846]
@@ -527,6 +527,7 @@ filters = PackedStringArray("*.png", "*.jpg", "*.jpeg")
 [connection signal="pressed" from="yellow" to="ClickNoise" method="_on_yellow_pressed"]
 [connection signal="pressed" from="blue" to="." method="_on_blue_pressed"]
 [connection signal="pressed" from="blue" to="ClickNoise" method="_on_blue_pressed"]
+[connection signal="drag_ended" from="audioSlider" to="." method="_on_audio_slider_drag_ended"]
 [connection signal="drag_started" from="audioSlider" to="ClickNoise" method="_on_audio_slider_drag_started"]
 [connection signal="pressed" from="customTheme/buttonOne" to="customTheme" method="_on_button_one_pressed"]
 [connection signal="pressed" from="customTheme/buttonTwo" to="customTheme" method="_on_button_two_pressed"]
@@ -535,6 +536,6 @@ filters = PackedStringArray("*.png", "*.jpg", "*.jpeg")
 [connection signal="pressed" from="customTheme/buttonFive" to="customTheme" method="_on_button_five_pressed"]
 [connection signal="pressed" from="customTheme/buttonSix" to="customTheme" method="_on_button_six_pressed"]
 [connection signal="color_changed" from="customTheme/colorPicker/picker" to="customTheme" method="_on_color_picker_color_changed"]
-[connection signal="pressed" from="customTheme/colorPicker/exitColorPicker" to="customTheme" method="_on_exit_color_picker_pressed"]
 [connection signal="pressed" from="customTheme/colorPicker/exitColorPicker" to="ClickNoise" method="_on_exit_color_picker_pressed"]
+[connection signal="pressed" from="customTheme/colorPicker/exitColorPicker" to="customTheme" method="_on_exit_color_picker_pressed"]
 [connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]

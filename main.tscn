@@ -229,6 +229,8 @@ work_minutes = 25
 break_minutes = 5
 debug = false
 
+[node name="Alarm" type="AudioStreamPlayer" parent="Timer" unique_id=955286908]
+
 [node name="BreakIndicator" type="AnimatedSprite2D" parent="." unique_id=1957707449]
 z_index = 1
 z_as_relative = false
