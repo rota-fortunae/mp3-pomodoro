@@ -18,6 +18,7 @@
 [ext_resource type="Shader" uid="uid://dvuvvxw1eswcs" path="res://clock_text.gdshader" id="11_clock"]
 [ext_resource type="Texture2D" uid="uid://cr2nnkassuup8" path="res://assets/work_time.png" id="11_dg77c"]
 [ext_resource type="Script" uid="uid://ormykse11xyo" path="res://drag_screen.gd" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://crgukwwo6f1v1" path="res://assets/alarm_noise.mp3" id="15_1u8w0"]
 [ext_resource type="PackedScene" uid="uid://drd63wn3vxmp0" path="res://settings_menu.tscn" id="18_074og"]
 [ext_resource type="AudioStream" uid="uid://bg1ejlmvaofm1" path="res://assets/button_click.mp3" id="20_getpj"]
 [ext_resource type="Script" uid="uid://b01wybfo4kbf6" path="res://click_noise.gd" id="21_ryguw"]
@@ -233,6 +234,7 @@ break_minutes = 5
 debug = false
 
 [node name="Alarm" type="AudioStreamPlayer" parent="Timer" unique_id=955286908]
+stream = ExtResource("15_1u8w0")
 
 [node name="BreakIndicator" type="AnimatedSprite2D" parent="." unique_id=1957707449]
 z_index = 1

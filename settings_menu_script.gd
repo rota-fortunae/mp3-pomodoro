@@ -77,7 +77,9 @@ func _on_settings_button_pressed() -> void:
 	$audioSlider.visible = true
 	$customTheme.visible = true
 	$always_on_top.visible = true
-	$resize_mp3.visible = true
+	$Sprite2D.visible = true
+	$resize_plus_button.visible = true
+	$resize_minus_button.visible = true
 	
 	credits.visible=false
 	credits_button.button_pressed = false
@@ -98,7 +100,9 @@ func _on_credits_button_pressed() -> void:
 	star.visible=false
 	custom.visible=false
 	$always_on_top.visible = false
-	$resize_mp3.visible = false
+	$Sprite2D.visible = false
+	$resize_plus_button.visible = false
+	$resize_minus_button.visible = false
 	
 	$customTheme.visible=false
 	
@@ -179,6 +183,7 @@ func _on_always_on_top_toggled(toggled_on: bool) -> void:
 func _on_resize_plus_button_pressed() -> void:
 	#get_tree().root.content_scale_factor = get_tree().root.content_scale_factor * 1.1
 	get_window().size = get_window().size * 1.1
+	
 	
 
 

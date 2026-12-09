@@ -317,6 +317,11 @@ texture_normal = ExtResource("20_txmu5")
 texture_pressed = ExtResource("21_w0in5")
 texture_hover = ExtResource("21_w0in5")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=314859942]
+material = ExtResource("20_w0in5")
+position = Vector2(100, 119)
+texture = ExtResource("24_5ufso")
+
 [node name="resize_plus_button" type="TextureButton" parent="." unique_id=1956923257]
 material = ExtResource("20_w0in5")
 custom_maximum_size = Vector2(-1, 12)
@@ -329,6 +334,7 @@ theme = ExtResource("1_8pph3")
 texture_pressed = ExtResource("23_w0in5")
 
 [node name="resize_minus_button" type="TextureButton" parent="." unique_id=1560548056]
+material = ExtResource("20_w0in5")
 custom_maximum_size = Vector2(12, 12)
 layout_mode = 0
 offset_left = 115.0
@@ -336,10 +342,6 @@ offset_top = 113.0
 offset_right = 155.0
 offset_bottom = 153.0
 texture_pressed = ExtResource("24_swvv0")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=314859942]
-position = Vector2(100, 119)
-texture = ExtResource("24_5ufso")
 
 [node name="audioSlider" type="HSlider" parent="." unique_id=1758624989]
 use_parent_material = true
