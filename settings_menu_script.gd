@@ -106,13 +106,15 @@ func _on_credits_button_pressed() -> void:
 	credits.visible=true
 	settings_button.button_pressed = false
 
-
+signal settings_exited
 
 func _on_exit_button_pressed() -> void:
 	
 	$"../../Charm/CharmSprite".visible = true
 	$"../../Cap".visible = true 
 	visible = false
+	settings_exited.emit()
+	
 	
 
 func _on_pigeon_pressed() -> void:

@@ -537,6 +537,7 @@ filters = PackedStringArray("*.png", "*.jpg", "*.jpeg")
 [connection signal="pressed" from="customTheme/buttonFive" to="customTheme" method="_on_button_five_pressed"]
 [connection signal="pressed" from="customTheme/buttonSix" to="customTheme" method="_on_button_six_pressed"]
 [connection signal="color_changed" from="customTheme/colorPicker/picker" to="customTheme" method="_on_color_picker_color_changed"]
+[connection signal="pressed" from="customTheme/colorPicker/exitColorPicker" to="." method="_on_exit_color_picker_pressed"]
 [connection signal="pressed" from="customTheme/colorPicker/exitColorPicker" to="ClickNoise" method="_on_exit_color_picker_pressed"]
 [connection signal="pressed" from="customTheme/colorPicker/exitColorPicker" to="customTheme" method="_on_exit_color_picker_pressed"]
 [connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]
