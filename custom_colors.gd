@@ -16,6 +16,9 @@ func _process(delta: float) -> void:
 
 func _on_color_picker_color_changed(color: Color) -> void:
 	RenderingServer.global_shader_parameter_set("newcolor"+chosenColorRect, color)
+	var index = ["one", "two", "three", "four", "five", "six"].find(chosenColorRect)
+	if Globals.custom_colors.size() == 6:
+		Globals.custom_colors[index] = color.to_html(false)
 
 
 func _on_button_one_pressed() -> void:
