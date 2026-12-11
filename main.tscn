@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bwtdmxpq3eqbk" path="res://assets/main_body.png" id="1_ig7tw"]
 [ext_resource type="Shader" uid="uid://r5kh3gkgy0gg" path="res://main.gdshader" id="1_w48qg"]
 [ext_resource type="Texture2D" uid="uid://dal34mo56d841" path="res://assets/cap.png" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://cew4tmxmhmtf2" path="res://exit_game_button.gd" id="2_1u8w0"]
 [ext_resource type="Texture2D" uid="uid://dvbcar24urv2l" path="res://assets/button_unpressed.png" id="3_1bvp3"]
 [ext_resource type="Material" uid="uid://dbixbu3rcism1" path="res://universal.tres" id="3_vivmo"]
 [ext_resource type="Texture2D" uid="uid://7mw4quokacc" path="res://assets/button_pressed.png" id="4_lquwl"]
@@ -18,12 +19,12 @@
 [ext_resource type="Shader" uid="uid://dvuvvxw1eswcs" path="res://clock_text.gdshader" id="11_clock"]
 [ext_resource type="Texture2D" uid="uid://cr2nnkassuup8" path="res://assets/work_time.png" id="11_dg77c"]
 [ext_resource type="Script" uid="uid://ormykse11xyo" path="res://drag_screen.gd" id="12_dg77c"]
-[ext_resource type="AudioStream" uid="uid://crgukwwo6f1v1" path="res://assets/alarm_noise.mp3" id="15_1u8w0"]
+[ext_resource type="AudioStream" uid="uid://cgcjwsr60eup8" path="res://assets/clock_tick.mp3" id="16_1u8w0"]
+[ext_resource type="AudioStream" uid="uid://bmxkn1dgpskdu" path="res://assets/typewriter_ding.mp3" id="17_0odxb"]
 [ext_resource type="PackedScene" uid="uid://drd63wn3vxmp0" path="res://settings_menu.tscn" id="18_074og"]
 [ext_resource type="AudioStream" uid="uid://bg1ejlmvaofm1" path="res://assets/button_click.mp3" id="20_getpj"]
 [ext_resource type="Script" uid="uid://b01wybfo4kbf6" path="res://click_noise.gd" id="21_ryguw"]
 [ext_resource type="Script" uid="uid://chhtp0ogu0sld" path="res://polygon_2d.gd" id="23_d13ii"]
-[ext_resource type="Script" uid="uid://dk6ia2jrkwahx" path="res://settings_poly.gd" id="24_1u8w0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ycdy4"]
 shader = ExtResource("1_w48qg")
@@ -124,6 +125,16 @@ animations = [{
 
 [node name="main" type="Node2D" unique_id=650135755]
 material = SubResource("ShaderMaterial_ycdy4")
+
+[node name="ExitGameButton" type="Button" parent="." unique_id=1264829877]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(30, 5)
+custom_maximum_size = Vector2(30, 5)
+offset_left = 49.0
+offset_top = 62.0
+offset_right = 57.0
+offset_bottom = 70.0
+script = ExtResource("2_1u8w0")
 
 [node name="Control" type="Control" parent="." unique_id=1547425364]
 layout_mode = 3
@@ -229,12 +240,15 @@ text = "30:00"
 
 [node name="Timer" type="Timer" parent="." unique_id=1686455308]
 script = ExtResource("9_pom")
-work_minutes = 25
+work_minutes = 1
 break_minutes = 5
 debug = false
 
 [node name="Alarm" type="AudioStreamPlayer" parent="Timer" unique_id=955286908]
-stream = ExtResource("15_1u8w0")
+stream = ExtResource("16_1u8w0")
+
+[node name="Ding" type="AudioStreamPlayer" parent="Timer" unique_id=1865515193]
+stream = ExtResource("17_0odxb")
 
 [node name="BreakIndicator" type="AnimatedSprite2D" parent="." unique_id=1957707449]
 z_index = 1
@@ -270,13 +284,12 @@ polygon = PackedVector2Array(7, 9, 25, -1, 182, 0, 197, 10, 204, 29, 211, 29, 21
 uv = PackedVector2Array(1, 32, 1, 15, 19, 1, 189, 1, 203, 19, 203, 47, 187, 64, 187, 64, 13, 64, 0, 45, 1, 31, 1, 31, 1, 31)
 script = ExtResource("23_d13ii")
 
-[node name="SettingsPoly" type="Polygon2D" parent="." unique_id=274008963]
-visible = false
+[node name="SettingsPoly" type="Polygon2D" parent="NonSettings" unique_id=274008963]
 color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(7, 9, 25, -1, 182, 0, 197, 10, 204, 29, 211, 29, 211, 36, 204, 36, 197, 56, 176.42508, 65.56229, 177, 144, 151, 145, 150, 162, 8, 162, 8, 56, 1, 48, 0, 33, 0, 20)
 uv = PackedVector2Array(1, 32, 1, 15, 19, 1, 189, 1, 203, 19, 203, 47, 187, 64, 187, 64, 13, 64, 0, 45, 1, 31, 1, 31, 1, 31)
-script = ExtResource("24_1u8w0")
 
+[connection signal="pressed" from="ExitGameButton" to="ExitGameButton" method="_on_pressed"]
 [connection signal="pressed" from="Cap/settingsButton" to="Cap/settingsButton" method="_on_pressed"]
 [connection signal="pressed" from="Cap/settingsButton" to="ClickNoise" method="_on_settings_button_pressed"]
 [connection signal="settings_exited" from="Cap/settingsButton/SettingsMenu" to="Cap/settingsButton" method="_on_settings_menu_settings_exited"]

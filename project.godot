@@ -13,7 +13,7 @@ config_version=5
 config/name="mp3_pomodoro"
 run/main_scene="uid://csv8w68ys6y8b"
 config/disable_project_settings_override=true
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="uid://dvbcar24urv2l"
 
 [autoload]

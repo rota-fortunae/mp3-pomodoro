@@ -25,8 +25,7 @@ func _on_pressed() -> void:
 	_popup.visible = true
 	$"../Cap".visible = false
 	$"../Charm/CharmSprite".visible = false
-	$"../../SettingsPoly".visible = true
-	$"../../SettingsPoly".update_passthrough()
+	$"../../NonSettings".update_passthrough("SettingsOpen")
 
 
 func _build_popup() -> void:
@@ -35,6 +34,4 @@ func _build_popup() -> void:
 
 
 func _on_settings_menu_settings_exited() -> void:
-	$"../../SettingsPoly".visible = false
-	$"../../NonSettings".visible = true
-	$"../../NonSettings".update_passthrough()
+	$"../../NonSettings".update_passthrough("SettingsClosed")

@@ -45,9 +45,14 @@ func _on_timer_button_pressed() -> void:
 func _process(delta: float) -> void:
 	if _is_running: 
 		_remaining_time -= delta
-		if _remaining_time < 7 and not $Alarm.playing:
+		if _remaining_time < 7 and _remaining_time > 3 and not $Alarm.playing:
 			$Alarm.volume_linear = clampf(Globals.audio_settings/100.0, 0.0, 1.0)
 			$Alarm.play()
+		if _remaining_time <=1:
+			if not $Ding.playing:
+				$Alarm.playing = false
+				$Ding.volume_linear = clampf(Globals.audio_settings/100.0, 0.0, 1.0)
+				$Ding.play()
 		if _remaining_time <= 0:
 			_is_work = not _is_work
 			_remaining_time = float((work_minutes if _is_work else break_minutes) * 60)
@@ -75,4 +80,4 @@ func _on_settings_menu_timer_setting_changed() -> void:
 	if not _is_running:
 		_remaining_time = float(work_minutes * 60)
 		_update_clock()
-		_update_pomodoro_labels()
+		#_update_pomodoro_labels()
